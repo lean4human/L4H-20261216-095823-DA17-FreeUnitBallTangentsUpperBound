@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-095823-DA17-FreeUnitBallTangentsUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "777657394c76218a10d2b7c8ec8932abc0c2c1a3e8c5a8e681acca029543c16b",
+      "source": {
+        "revision": "d579daffddc64b58411bdd0ba3f1768eeb1accf2",
+        "path": "README.md",
+        "sha256": "c114848e8cb135fe7147cf902d226fa1f672052db8d91749a303f1334b17710a",
+        "authors": [
+          "Pankaj K. Agarwal",
+          "Boris Aronov",
+          "Vladlen Koltun",
+          "Micha Sharir"
+        ],
+        "locator": "Problem 61, Partial and Related Results, upper bound",
+        "prior_credit": "Agarwal, Aronov, Koltun and Sharir prove the upper bound in Theorem 1.1. Rubin later covers arbitrary radii and counts isolated free tangents. Every tangent counted here is isolated."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $\\epsilon>0$ there is a constant $B>0$ such that for all sufficiently large $n$, every family of $n$ unit balls in general position has at most $B n^{3+\\epsilon}$ free tangents.",
+          "title": "Near-cubic upper bound for unit-ball tangents",
+          "value": "A uniform upper bound allows an arbitrarily small positive excess in the exponent."
+        },
+        "zh": {
+          "statement": "对任意 $\\epsilon>0$，存在常数 $B>0$，使对每个充分大的 $n$，任意处于一般位置的 $n$ 个单位球至多有 $B n^{3+\\epsilon}$ 条自由公切线。",
+          "title": "单位球自由公切线的近三次上界",
+          "value": "上界的指数可以只比三大任意小的正数。"
+        }
+      }
+    }
+  }
 }
