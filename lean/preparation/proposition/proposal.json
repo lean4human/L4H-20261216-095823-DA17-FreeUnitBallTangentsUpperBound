@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "3 + \\epsilon",
+      "id": "power",
+      "lean_fragment": "(3 : ℝ) + ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any $\\epsilon > 0$",
+      "id": "epsilon",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number",
+      "id": "bound",
+      "lean_fragment": "((free61 c).ncard : ℝ) ≤ B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d579daffddc64b58411bdd0ba3f1768eeb1accf2",
+  "reading": {
+    "en": {
+      "contribution": "A uniform upper bound allows an arbitrarily small positive excess in the exponent.",
+      "credit": "Agarwal, Aronov, Koltun and Sharir prove the upper bound in Theorem 1.1. Rubin later covers arbitrary radii and counts isolated free tangents. Every tangent counted here is isolated.",
+      "motivation": "The threshold and the constant may depend on epsilon. They must be uniform over configurations.",
+      "statement": "For every $\\epsilon>0$ there is a constant $B>0$ such that for all sufficiently large $n$, every family of $n$ unit balls in general position has at most $B n^{3+\\epsilon}$ free tangents.",
+      "title": "Near-cubic upper bound for unit-ball tangents"
+    },
+    "zh": {
+      "contribution": "上界的指数可以只比三大任意小的正数。",
+      "credit": "Agarwal、Aronov、Koltun 和 Sharir 在定理 1.1 中证明了这一上界。Rubin 后来把结果推广到任意半径的球，计数对象为孤立自由公切线。此题所计的每条线都满足孤立性。",
+      "motivation": "每个正的指数余量都允许重新选择常数，但常数必须对全部配置通用。",
+      "statement": "对任意 $\\epsilon>0$，存在常数 $B>0$，使对每个充分大的 $n$，任意处于一般位置的 $n$ 个单位球至多有 $B n^{3+\\epsilon}$ 条自由公切线。",
+      "title": "单位球自由公切线的近三次上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-095823-DA17-FreeUnitBallTangentsUpperBound",
+  "review_scope": {
+    "boundary_cases": "Tangency requires a singleton intersection with a closed ball. A secant has more than one point. Each of the remaining closed balls must be entirely missed.",
+    "correspondence": {
+      "conclusion": "A uniform upper bound allows an arbitrarily small positive excess in the exponent.",
+      "correspondence": "The threshold and the constant may depend on epsilon. They must be uniform over configurations. For a fixed four balls the common tangents form a finite set. A continuous motion staying tangent to them has connected image in that finite set and therefore stays constant. This establishes isolation in Rubin’s sense.",
+      "definitions": "The range of an affine parametrization with a nonzero direction is a line. Set equality identifies different origins and both directions. Squared Euclidean distance defines the closed unit ball.",
+      "hypotheses": "A free tangent is an unoriented affine line in real three-space meeting four distinct closed unit balls in one point each and missing all remaining balls. General position means only finitely many common tangent lines for each four balls and no common tangent for any five.",
+      "reviewer": "site-review-PrRs_DbvDXfDiqlxFIyVEEn2l0tPbIHaEA3rKvx4tUU",
+      "scope": "Use the two hypotheses on page 234 of the source cited by TOPP. The counted set is a subset of the finite union of the common tangent sets indexed by all four-element subsets. Its natural cardinality is therefore valid.",
+      "source_statement": "For every $\\epsilon>0$ there is a constant $B>0$ such that for all sufficiently large $n$, every family of $n$ unit balls in general position has at most $B n^{3+\\epsilon}$ free tangents."
+    },
+    "dependencies": "Finite subsets of indices, affine parametrization, finite set cardinality and real arithmetic.",
+    "domains": "Distinct centers indexed by a finite type, triples of real coordinates, and lines as sets of points.",
+    "nonvacuity": "Any finite number of centers can be placed on a sufficiently dilated finite subarc of a parabola so that no line meets three balls. Each triple has positive minimum strip width in its plane, and there are only finitely many triples.",
+    "preparer": "site-publication-d579daffddc64b58411bdd0ba3f1768eeb1accf2",
+    "reviewer": "site-review-PrRs_DbvDXfDiqlxFIyVEEn2l0tPbIHaEA3rKvx4tUU",
+    "source_sha256": "c114848e8cb135fe7147cf902d226fa1f672052db8d91749a303f1334b17710a",
+    "target_digest": "777657394c76218a10d2b7c8ec8932abc0c2c1a3e8c5a8e681acca029543c16b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pankaj K. Agarwal",
+      "Boris Aronov",
+      "Vladlen Koltun",
+      "Micha Sharir"
+    ],
+    "locator": "Problem 61, Partial and Related Results, upper bound",
+    "path": "README.md",
+    "prior_credit": "Agarwal, Aronov, Koltun and Sharir prove the upper bound in Theorem 1.1. Rubin later covers arbitrary radii and counts isolated free tangents. Every tangent counted here is isolated.",
+    "revision": "d579daffddc64b58411bdd0ba3f1768eeb1accf2",
+    "sha256": "c114848e8cb135fe7147cf902d226fa1f672052db8d91749a303f1334b17710a"
+  },
+  "source_digest": "c114848e8cb135fe7147cf902d226fa1f672052db8d91749a303f1334b17710a",
+  "sources": {
+    "README.md": {
+      "sha256": "c114848e8cb135fe7147cf902d226fa1f672052db8d91749a303f1334b17710a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Set.Card\n\nabbrev Point61 := ℝ × ℝ × ℝ\n\ndef ball61 (c : Point61) : Set Point61 :=\n  {p | (p.1-c.1)^2 + (p.2.1-c.2.1)^2 + (p.2.2-c.2.2)^2 ≤ 1}\n\ndef line61 (L : Set Point61) : Prop :=\n  ∃ p v : Point61, v ≠ 0 ∧ L = Set.range (fun t : ℝ => p + t • v)\n\ndef tangent61 (c : Point61) (L : Set Point61) : Prop :=\n  ∃! p, p ∈ L ∧ p ∈ ball61 c\n\ndef general61 {n : ℕ} (c : Fin n → Point61) : Prop :=\n  Function.Injective c ∧\n  (∀ I : Finset (Fin n), I.card = 4 →\n    {L | line61 L ∧ ∀ i ∈ I, tangent61 (c i) L}.Finite) ∧\n  ∀ L, line61 L → ∀ I : Finset (Fin n), I.card = 5 →\n    ¬ ∀ i ∈ I, tangent61 (c i) L\n\ndef free61 {n : ℕ} (c : Fin n → Point61) : Set (Set Point61) :=\n  {L | line61 L ∧ ∃ I : Finset (Fin n), I.card = 4 ∧\n    (∀ i ∈ I, tangent61 (c i) L) ∧\n    ∀ i, i ∉ I → Disjoint L (ball61 (c i))}\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∀ c : Fin n → Point61, general61 c →\n      ((free61 c).ncard : ℝ) ≤ B * (n : ℝ)^((3 : ℝ) + ε)",
+    "state": "preparing",
+    "target_digest": "777657394c76218a10d2b7c8ec8932abc0c2c1a3e8c5a8e681acca029543c16b"
+  },
+  "target_id": "proposition"
+}
